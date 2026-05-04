@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hand Gesture Control</title>
+    <!-- MediaPipe CDNs -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Hand Gesture Tracking</h1>
+            <p id="status-text">Loading model...</p>
+        </header>
+        
+        <main class="main-content">
+            <section class="left-pane">
+                <div class="video-container">
+                    <video id="input-video" playsinline></video>
+                    <canvas id="output-canvas"></canvas>
+                </div>
+            </section>
+            
+            <section class="right-pane">
+                <div class="display-card">
+                    <div id="gesture-label">Detecting...</div>
+                    <div class="image-wrapper">
+                        <img id="gesture-image" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=400&h=400" alt="Gesture Visual">
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Application Logic -->
+    <script src="js/gestureDetector.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
